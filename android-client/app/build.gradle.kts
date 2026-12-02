@@ -4,7 +4,7 @@ plugins {
 }
 
 val backendUrl = providers.gradleProperty("bookMoodBaseUrl").orElse("http://10.0.2.2:8000/")
-val standbyPoi = providers.gradleProperty("bookMoodStandbyPoi").orElse("HOME_STANDBY")
+val standbyPoi = providers.gradleProperty("bookMoodStandbyPoi").orElse("도서관_홈베이스")
 fun buildConfigString(value: String) = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 android {

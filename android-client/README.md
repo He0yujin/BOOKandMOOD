@@ -16,7 +16,7 @@ Figma의 `03. Prototype · BOOK & MOOD`를 Kotlin / Jetpack Compose로 구현한
 
    ```properties
    bookMoodBaseUrl=http://192.168.0.10:8000/
-   bookMoodStandbyPoi=HOME_STANDBY
+   bookMoodStandbyPoi=도서관_홈베이스
    ```
 
 3. Android Studio에서 Gradle을 동기화한 뒤, 실행 대상에서 Android 에뮬레이터 또는 ADB로 연결한 테미 V1을 선택하고 Run을 누릅니다. 명령줄 빌드는 `./gradlew.bat :app:assembleDebug`입니다.

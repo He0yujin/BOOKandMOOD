@@ -21,7 +21,7 @@ import com.robotemi.sdk.listeners.OnRobotReadyListener
  * This class intentionally does NOT speak or play audio in the library.
  */
 class TemiNavigationController(
-    private val standbyPoiId: String = "HOME_STANDBY",
+    private val standbyPoiId: String = "도서관_홈베이스",
     private val onStateChanged: (NavigationEvent) -> Unit
 ) : OnRobotReadyListener, OnGoToLocationStatusChangedListener {
 
@@ -121,9 +121,12 @@ class TemiNavigationController(
             emit(State.NOT_READY, poiId, "테미가 연결된 뒤 이동할 수 있습니다.")
             return false
         }
-        val destination = poiId.trim()
-        if (destination.isEmpty() || destination !in robot.locations) {
-            emit(State.FAILED, destination, "테미 지도에 등록되지 않은 목적지입니다: $destination")
+        val requested = poiId.trim()
+        val destination = robot.locations.firstOrNull {
+            it.trim().equals(requested, ignoreCase = true)
+        }
+        if (requested.isEmpty() || destination == null) {
+            emit(State.FAILED, requested, "테미 지도에 등록되지 않은 목적지입니다: $requested")
             return false
         }
         // Do not overwrite an in-progress request or initiate two movements.
@@ -156,7 +159,7 @@ class TemiNavigationController(
     ) {
         requireMainThread()
         val target = activePoi ?: return
-        if (location != target) return
+        if (!location.trim().equals(target.trim(), ignoreCase = true)) return
         Log.d(TAG, "POI=$location status=$status id=$descriptionId $description")
         when (status) {
             OnGoToLocationStatusChangedListener.START,
